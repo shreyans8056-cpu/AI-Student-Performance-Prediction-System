@@ -116,7 +116,7 @@ with tab_pred:
             st.write("•", t)
         st.markdown("**Compared with the average student in the dataset**")
         st.dataframe(pd.DataFrame({"This student": [sh, at, ps, ad, sl, pr], "Dataset average": M["means"].round(1).values},
-                                  index=[LABELS[f] for f in FEATURES]), use_container_width=True)
+                                  index=[LABELS[f] for f in FEATURES]), width="stretch")
 
 # ------------------------------- what-if
 with tab_what:
@@ -151,7 +151,7 @@ with tab_batch:
             df["grade"] = df["predicted_score"].map(grade)
             df["pass_probability_%"] = (M["clf"].predict_proba(X)[:, list(M["clf"].classes_).index("Pass")] * 100).round(1)
             df["result"] = np.where(df["pass_probability_%"] >= 50, "Pass", "Fail")
-            st.dataframe(df, use_container_width=True)
+            st.dataframe(df, width="stretch")
             st.caption(f"{(df['result'] == 'Fail').sum()} of {len(df)} students are predicted to fail.")
             st.download_button("Download predictions", df.to_csv(index=False), "predictions.csv", "text/csv")
 
@@ -161,7 +161,7 @@ with tab_model:
     k1.metric("Best regression model", M["best_name"])
     k2.metric("Pass/Fail classifier accuracy", f"{M['acc'] * 100:.1f}%")
     st.markdown("**Regression results on the test set (20% of the data)**")
-    st.dataframe(M["perf"].round(3), use_container_width=True)
+    st.dataframe(M["perf"].round(3), width="stretch")
     g1, g2 = st.columns(2)
     with g1:
         st.markdown("**Feature importance (Random Forest)**")
@@ -170,7 +170,7 @@ with tab_model:
         st.markdown("**Correlation with final score**")
         st.bar_chart(M["corr"].rename(index=LABELS))
     st.markdown("**Confusion matrix (classifier)**")
-    st.dataframe(M["cm"], use_container_width=False)
+    st.dataframe(M["cm"], width="content")
 
 # ------------------------------- about
 with tab_about:
